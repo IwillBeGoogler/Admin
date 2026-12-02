@@ -40,7 +40,7 @@ export function ProductAnalytics() {
   const empty = r && r.mau === 0 && r.dau.every((d) => d.count === 0) && r.funnel.every((f) => f.count === 0);
 
   return (
-    <section aria-labelledby="product-title" className="grid gap-4">
+    <section aria-labelledby="product-title" className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="product-title" className="text-lg font-semibold">
@@ -70,7 +70,7 @@ export function ProductAnalytics() {
         <EmptyState title={t("product.empty")} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Metric
               label={t("product.dau")}
               value={r ? n(r.dau.at(-1)?.count ?? 0) : undefined}
@@ -85,7 +85,7 @@ export function ProductAnalytics() {
             />
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle>
@@ -123,7 +123,7 @@ export function ProductAnalytics() {
                           <div className="h-2 rounded bg-muted">
                             <div
                               className="h-2 rounded bg-[var(--chart-1)]"
-                              style={{ width: `${Math.round((s.count / top) * 100)}%` }}
+                              style={{ width: `${Math.min(100, Math.round((s.count / top) * 100))}%` }}
                             />
                           </div>
                           {i > 0 ? (
@@ -140,7 +140,7 @@ export function ProductAnalytics() {
             </Card>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card>
               <CardHeader>
                 <CardTitle>{t("product.retention")}</CardTitle>
@@ -166,7 +166,7 @@ export function ProductAnalytics() {
                 <CardTitle>{t("product.topPages")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="grid gap-1 text-sm">
+                <ul className="grid grid-cols-1 gap-1 text-sm">
                   {r?.top_paths.slice(0, 8).map((p) => (
                     <li key={p.key} className="flex justify-between gap-3">
                       <span className="truncate font-mono text-xs">{p.key || "/"}</span>
@@ -181,7 +181,7 @@ export function ProductAnalytics() {
                 <CardTitle>{t("product.languages")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="grid gap-1 text-sm">
+                <ul className="grid grid-cols-1 gap-1 text-sm">
                   {r?.languages.map((l) => (
                     <li key={l.key} className="flex justify-between gap-3">
                       <span className="uppercase">{l.key}</span>
@@ -193,7 +193,7 @@ export function ProductAnalytics() {
             </Card>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle>{t("product.traffic")}</CardTitle>

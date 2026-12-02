@@ -11,9 +11,9 @@ export const Table = ({ className, ...p }: ComponentProps<"table">) => (
     <table className={cn("w-full caption-bottom text-sm", className)} {...p} />
   </div>
 );
-/** Sticks under the 56px app header (`top-14`) while the page scrolls. */
+/** From `lg` up sticks under the 56px app header; below it the wrapper scrolls, so the offset must be 0. */
 export const THead = ({ className, ...p }: ComponentProps<"thead">) => (
-  <thead className={cn("sticky top-14 z-10 bg-card [&_tr]:border-b", className)} {...p} />
+  <thead className={cn("sticky top-0 lg:top-14 z-10 bg-card [&_tr]:border-b", className)} {...p} />
 );
 export const TBody = ({ className, ...p }: ComponentProps<"tbody">) => (
   <tbody className={cn("[&_tr:last-child]:border-0", className)} {...p} />

@@ -122,29 +122,31 @@ function Series({
           <Chart data={rows} series={series} />
         </Suspense>
       </div>
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t("insights.day")}</th>
-            {Object.values(series).map((l) => (
-              <th key={l} scope="col">
-                {l}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.day}>
-              <th scope="row">{r.day}</th>
-              {Object.keys(series).map((k) => (
-                <td key={k}>{r[k]}</td>
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("insights.day")}</th>
+              {Object.values(series).map((l) => (
+                <th key={l} scope="col">
+                  {l}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.day}>
+                <th scope="row">{r.day}</th>
+                {Object.keys(series).map((k) => (
+                  <td key={k}>{r[k]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Panel>
   );
 }
@@ -167,17 +169,19 @@ function Breakdown({ title, rows, label }: { title: string; rows: InsightNamed[]
               <CategoryChart data={data} />
             </Suspense>
           </div>
-          <table className="sr-only">
-            <caption>{title}</caption>
-            <tbody>
-              {data.map((d) => (
-                <tr key={d.name}>
-                  <th scope="row">{d.name}</th>
-                  <td>{d.count}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="sr-only">
+            <table>
+              <caption>{title}</caption>
+              <tbody>
+                {data.map((d) => (
+                  <tr key={d.name}>
+                    <th scope="row">{d.name}</th>
+                    <td>{d.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </Panel>
@@ -207,17 +211,19 @@ function Plot({
           <Suspense fallback={<Skeleton className="h-full w-full" />}>{children}</Suspense>
         )}
       </div>
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}>
-              <th scope="row">{r.name}</th>
-              <td>{r.count}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name}>
+                <th scope="row">{r.name}</th>
+                <td>{r.count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Panel>
   );
 }
@@ -264,7 +270,7 @@ function TopList({ title, rows, n }: { title: string; rows: { key: string; hint?
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("insights.empty")}</p>
       ) : (
-        <ol className="grid gap-1 text-sm">
+        <ol className="grid grid-cols-1 gap-1 text-sm">
           {rows.map((r) => (
             <li key={r.key + (r.hint ?? "")} className="flex justify-between gap-3">
               <span className="truncate">
@@ -282,8 +288,8 @@ function TopList({ title, rows, n }: { title: string; rows: { key: string; hint?
 /** Target time to resolve a report, hours. */
 const SLA_HOURS = 24;
 
-const grid4 = "grid gap-4 sm:grid-cols-2 lg:grid-cols-4";
-const grid2 = "grid gap-6 lg:grid-cols-2";
+const grid4 = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4";
+const grid2 = "grid grid-cols-1 gap-6 lg:grid-cols-2";
 
 function PostsTab({ d, n }: { d: Insights; n: Fmt }) {
   const { t } = useI18n();
@@ -675,7 +681,12 @@ export function InsightsPage({
           </button>
         ))}
       </div>
-      <div id="insights-panel" role="tabpanel" aria-labelledby={`insights-tab-${tab}`} className="grid gap-6">
+      <div
+        id="insights-panel"
+        role="tabpanel"
+        aria-labelledby={`insights-tab-${tab}`}
+        className="grid grid-cols-1 gap-6"
+      >
         {tab === "activity" ? (
           <ActivityTab days={search.days} n={n} />
         ) : q.isError ? (

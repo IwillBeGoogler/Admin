@@ -81,8 +81,8 @@ export function DashboardPage() {
       {stats.isError ? (
         <ErrorState error={stats.error} onRetry={() => void stats.refetch()} />
       ) : (
-        <div className="grid gap-6">
-          <section aria-label={t("stats.chart")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-6">
+          <section aria-label={t("stats.chart")} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {cards.map((c) => (
               <StatCard
                 key={c.key}
@@ -93,7 +93,7 @@ export function DashboardPage() {
               />
             ))}
           </section>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>{t("stats.chart")}</CardTitle>
@@ -107,17 +107,19 @@ export function DashboardPage() {
                   )}
                 </ChartBox>
                 {s ? (
-                  <table className="sr-only">
-                    <caption>{t("stats.chart")}</caption>
-                    <tbody>
-                      {cards.map((c) => (
-                        <tr key={c.key}>
-                          <th scope="row">{t(`stats.${c.key}`)}</th>
-                          <td>{s[c.key]}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="sr-only">
+                    <table>
+                      <caption>{t("stats.chart")}</caption>
+                      <tbody>
+                        {cards.map((c) => (
+                          <tr key={c.key}>
+                            <th scope="row">{t(`stats.${c.key}`)}</th>
+                            <td>{s[c.key]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : null}
               </CardContent>
             </Card>
@@ -143,17 +145,19 @@ export function DashboardPage() {
                   </ChartBox>
                 )}
                 {byCategory.length ? (
-                  <table className="sr-only">
-                    <caption>{t("stats.topCategories")}</caption>
-                    <tbody>
-                      {byCategory.map((c) => (
-                        <tr key={c.name}>
-                          <th scope="row">{c.name}</th>
-                          <td>{c.count}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="sr-only">
+                    <table>
+                      <caption>{t("stats.topCategories")}</caption>
+                      <tbody>
+                        {byCategory.map((c) => (
+                          <tr key={c.name}>
+                            <th scope="row">{c.name}</th>
+                            <td>{c.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : null}
               </CardContent>
             </Card>

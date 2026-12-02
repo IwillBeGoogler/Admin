@@ -523,18 +523,24 @@ function HeatRow({
   return (
     <>
       <span className="truncate pr-1 text-right text-muted-foreground">{label}</span>
-      {cells.map((v, i) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
-          key={i}
-          title={`${label} ${cols[i]}: ${v}`}
-          className="viz-pop aspect-square min-h-4 rounded-sm bg-[var(--chart-1)] hover:ring-2 hover:ring-ring"
-          style={{
-            opacity: 0.06 + 0.94 * (v / max) ** 0.6,
-            animationDelay: `${Math.min(row * 25 + i * 12, 600)}ms`,
-          }}
-        />
-      ))}
+      {cols.map((c, i) => {
+        const v = cells[i];
+        // a short row (a recent cohort) keeps its empty places, or the next row slides into them
+        // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
+        if (v === undefined) return <span key={i} />;
+        return (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: cells are positional
+            key={i}
+            title={`${label} ${c}: ${v}`}
+            className="viz-pop aspect-square max-h-8 min-h-4 w-full rounded-sm bg-[var(--chart-1)] hover:ring-2 hover:ring-ring"
+            style={{
+              opacity: 0.06 + 0.94 * (v / max) ** 0.6,
+              animationDelay: `${Math.min(row * 25 + i * 12, 600)}ms`,
+            }}
+          />
+        );
+      })}
     </>
   );
 }

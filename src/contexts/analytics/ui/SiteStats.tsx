@@ -34,7 +34,7 @@ export function SiteStats() {
   }));
 
   return (
-    <section aria-labelledby="site-title" className="grid gap-4">
+    <section aria-labelledby="site-title" className="grid grid-cols-1 gap-4">
       <div>
         <h2 id="site-title" className="text-lg font-semibold">
           {t("site.title")}
@@ -47,7 +47,7 @@ export function SiteStats() {
         <EmptyState title={t("site.empty")} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 lg:grid-cols-7">
             {totals.map((c) => (
               <Card key={c.key}>
                 <CardContent className="grid gap-1 pt-5">
@@ -86,13 +86,13 @@ export function SiteStats() {
               </div>
             </CardContent>
           </Card>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>{t("site.topPosts")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <ol className="grid gap-1 text-sm">
+                <ol className="grid grid-cols-1 gap-1 text-sm">
                   {s?.top_posts.map((p) => (
                     <li key={p.id} className="flex justify-between gap-3">
                       <span className="truncate">
@@ -114,7 +114,7 @@ export function SiteStats() {
                 <CardTitle>{t("site.topDiagrams")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <ol className="grid gap-1 text-sm">
+                <ol className="grid grid-cols-1 gap-1 text-sm">
                   {s?.top_diagrams.map((d) => (
                     <li key={d.slug} className="flex justify-between gap-3">
                       <span className="truncate">
