@@ -10,7 +10,8 @@ on:
       results: { type: string, required: true, description: "toJSON(needs) of the caller" }
       tag: { type: string, default: "", description: "image tag (cd only)" }
       title: { type: string, default: "", description: "message line; default: PR title or commit message" }
-      health-url: { type: string, default: "", description: "cd: URL checked after a successful deploy (shown as healthz 200)" }
+      health-url:
+        { type: string, default: "", description: "cd: URL checked after a successful deploy (shown as healthz 200)" }
     secrets:
       TELEGRAM_BOT_TOKEN: { required: false }
 
