@@ -115,3 +115,27 @@ describe("admin session cap", () => {
     expect(create(storage, null).get()?.startedAt).toBe(6);
   });
 });
+
+describe("cookie transport store", () => {
+  it("storedFrom in cookie mode never keeps a refresh token", async () => {
+    const { storedFrom } = await import("./tokenStore");
+    expect(storedFrom({ access_token: "a", expires_at: "e", refresh_token: "r" }, { cookie: true })).toEqual({
+      token: "a",
+      expiresAt: "e",
+    });
+  });
+
+  it("reload adopts what another tab stored before its storage event arrived", async () => {
+    const { createTokenStore: create } = await import("./tokenStore");
+    const m = new Map<string, string>([["admin.session", JSON.stringify({ token: "old", expiresAt: "x" })]]);
+    const storage = {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+    };
+    const store = create(storage, null);
+    m.set("admin.session", JSON.stringify({ token: "rotated", expiresAt: "x" }));
+    expect(store.get()?.token).toBe("old");
+    expect(store.reload()?.token).toBe("rotated");
+  });
+});

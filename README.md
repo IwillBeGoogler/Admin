@@ -64,7 +64,7 @@ sent to `/login?expired=true`.
 ## Docker
 
 `Dockerfile` builds with bun and serves `dist/` with nginx. `API_URL` (default `http://api:8080`) is the upstream for
-`/api/`. nginx adds CSP (`script-src 'self'`), `nosniff`, `X-Frame-Options: DENY`, long-lived caching for hashed
+`/api/`. nginx adds CSP (`script-src 'self'`), `nosniff`, `Strict-Transport-Security` (1 year, includeSubDomains), `X-Frame-Options: DENY`, long-lived caching for hashed
 `/assets/`, `no-cache` for the HTML shell, SPA fallback and `/healthz`.
 
 ## CI/CD

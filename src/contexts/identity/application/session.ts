@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import { clearRecent } from "@/app/command/recent";
 import { tokens } from "@/shared/api";
 import { storedFrom } from "@/shared/http/tokenStore";
+import { API_BASE, isSameOriginApi } from "@/shared/http/transport";
 import { canAny, can as canDo, type PermissionCode } from "../domain/permissions";
 import type { LoginInput, Session } from "../domain/session";
 import { authRepository } from "../infrastructure/authRepository";
@@ -19,7 +20,8 @@ export const currentAdminQuery = () =>
 export const useAuthToken = () => useSyncExternalStore(tokens.subscribe, tokens.get, tokens.get);
 export const isSignedIn = () => tokens.get() !== null;
 
-const storeSession = (s: Session) => tokens.set({ ...storedFrom(s), startedAt: Date.now() });
+const storeSession = (s: Session) =>
+  tokens.set({ ...storedFrom(s, { cookie: isSameOriginApi(API_BASE) }), startedAt: Date.now() });
 
 export function useLogin() {
   const qc = useQueryClient();

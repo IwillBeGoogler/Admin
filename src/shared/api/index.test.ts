@@ -47,9 +47,15 @@ describe("refresh timer", () => {
     off();
   });
 
-  it("schedules nothing for legacy, unparsable or far-off tokens", () => {
+  it("schedules a refresh for a session without a stored refresh token (it is a cookie)", () => {
     const spy = vi.spyOn(globalThis, "setTimeout");
-    tokens.set({ token: "t", expiresAt: soon(60_000) });
+    tokens.set({ token: "t", expiresAt: soon(3_600_000) });
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+
+  it("schedules nothing for unparsable or far-off tokens", () => {
+    const spy = vi.spyOn(globalThis, "setTimeout");
     tokens.set({ token: "t", expiresAt: "nope", refreshToken: "r" });
     tokens.set({ token: "t", expiresAt: soon(40 * 24 * 3_600_000), refreshToken: "r" });
     expect(spy).not.toHaveBeenCalled();
