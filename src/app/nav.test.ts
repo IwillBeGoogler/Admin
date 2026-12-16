@@ -6,11 +6,11 @@ describe("permission-based navigation", () => {
     const perms = new Set(["report.moderate", "comment.moderate"]);
     const nav = visibleNavigation((codes) => codes.length === 0 || codes.some((c) => perms.has(c)));
     const items = nav.flatMap((g) => g.items.map((i) => i.to));
-    expect(items).toEqual(["/tags", "/reports", "/feedback", "/client-errors", "/comments", "/sessions"]);
+    expect(items).toEqual(["/tags", "/resume", "/reports", "/feedback", "/client-errors", "/comments", "/sessions"]);
     expect(nav.map((g) => g.label)).toEqual(["nav.content", "nav.moderation", "nav.access"]);
   });
   it("super admin sees all", () => {
-    expect(visibleNavigation(() => true).flatMap((g) => g.items)).toHaveLength(21);
+    expect(visibleNavigation(() => true).flatMap((g) => g.items)).toHaveLength(22);
   });
   it("gates diagram pages on their own permissions", () => {
     const only = (...p: string[]) => {

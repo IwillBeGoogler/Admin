@@ -26,6 +26,7 @@ import { Route as AuthedLabelsRouteImport } from './routes/_authed/labels'
 import { Route as AuthedPermissionsRouteImport } from './routes/_authed/permissions'
 import { Route as AuthedPoliciesRouteImport } from './routes/_authed/policies'
 import { Route as AuthedReportsRouteImport } from './routes/_authed/reports'
+import { Route as AuthedResumeRouteImport } from './routes/_authed/resume'
 import { Route as AuthedTagsRouteImport } from './routes/_authed/tags'
 import { Route as AuthedUsersRouteImport } from './routes/_authed/users'
 import { Route as AuthedDiagramsIndexRouteImport } from './routes/_authed/diagrams/index'
@@ -122,6 +123,11 @@ const AuthedReportsRoute = AuthedReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedResumeRoute = AuthedResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const AuthedTagsRoute = AuthedTagsRouteImport.update({
   id: '/tags',
   path: '/tags',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/permissions': typeof AuthedPermissionsRoute
   '/policies': typeof AuthedPoliciesRoute
   '/reports': typeof AuthedReportsRoute
+  '/resume': typeof AuthedResumeRoute
   '/tags': typeof AuthedTagsRoute
   '/users': typeof AuthedUsersRoute
   '/diagrams/$projectId': typeof AuthedDiagramsProjectIdRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/permissions': typeof AuthedPermissionsRoute
   '/policies': typeof AuthedPoliciesRoute
   '/reports': typeof AuthedReportsRoute
+  '/resume': typeof AuthedResumeRoute
   '/tags': typeof AuthedTagsRoute
   '/users': typeof AuthedUsersRoute
   '/': typeof AuthedIndexRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/_authed/permissions': typeof AuthedPermissionsRoute
   '/_authed/policies': typeof AuthedPoliciesRoute
   '/_authed/reports': typeof AuthedReportsRoute
+  '/_authed/resume': typeof AuthedResumeRoute
   '/_authed/tags': typeof AuthedTagsRoute
   '/_authed/users': typeof AuthedUsersRoute
   '/_authed/': typeof AuthedIndexRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/permissions'
     | '/policies'
     | '/reports'
+    | '/resume'
     | '/tags'
     | '/users'
     | '/diagrams/$projectId'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/permissions'
     | '/policies'
     | '/reports'
+    | '/resume'
     | '/tags'
     | '/users'
     | '/'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/_authed/permissions'
     | '/_authed/policies'
     | '/_authed/reports'
+    | '/_authed/resume'
     | '/_authed/tags'
     | '/_authed/users'
     | '/_authed/'
@@ -484,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedReportsRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/resume': {
+      id: '/_authed/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof AuthedResumeRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/tags': {
       id: '/_authed/tags'
       path: '/tags'
@@ -579,6 +598,7 @@ interface AuthedRouteChildren {
   AuthedPermissionsRoute: typeof AuthedPermissionsRoute
   AuthedPoliciesRoute: typeof AuthedPoliciesRoute
   AuthedReportsRoute: typeof AuthedReportsRoute
+  AuthedResumeRoute: typeof AuthedResumeRoute
   AuthedTagsRoute: typeof AuthedTagsRoute
   AuthedUsersRoute: typeof AuthedUsersRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
@@ -608,6 +628,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedPermissionsRoute: AuthedPermissionsRoute,
   AuthedPoliciesRoute: AuthedPoliciesRoute,
   AuthedReportsRoute: AuthedReportsRoute,
+  AuthedResumeRoute: AuthedResumeRoute,
   AuthedTagsRoute: AuthedTagsRoute,
   AuthedUsersRoute: AuthedUsersRoute,
   AuthedIndexRoute: AuthedIndexRoute,

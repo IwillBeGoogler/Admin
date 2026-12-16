@@ -6,6 +6,7 @@ import {
   BoxesIcon,
   BugIcon,
   FileTextIcon,
+  FileUserIcon,
   FlagIcon,
   FolderIcon,
   HashIcon,
@@ -29,6 +30,7 @@ export interface NavItem {
   to:
     | "/"
     | "/insights"
+    | "/resume"
     | "/posts"
     | "/categories"
     | "/labels"
@@ -84,6 +86,7 @@ export const navigation: NavGroup[] = [
       { to: "/labels", label: "nav.labels", icon: TagIcon, anyOf: ["label.write"] },
       { to: "/tags", label: "nav.tags", icon: HashIcon, anyOf: [] },
       { to: "/glossary", label: "nav.glossary", icon: BookOpenTextIcon, anyOf: ["glossary.write"] },
+      { to: "/resume", label: "nav.resume", icon: FileUserIcon, anyOf: [] },
     ],
   },
   {

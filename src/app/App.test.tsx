@@ -64,7 +64,7 @@ describe("app routing", () => {
     const links = within(nav)
       .getAllByRole("link")
       .map((a) => a.textContent);
-    expect(links).toEqual(["Tags", "Reports", "Feedback", "Client errors", "Comments", "Sessions"]);
+    expect(links).toEqual(["Tags", "Resume check", "Reports", "Feedback", "Client errors", "Comments", "Sessions"]);
   });
 
   it("direct visit to a forbidden page shows a permission error", async () => {
